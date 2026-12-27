@@ -71,6 +71,9 @@ function bindUI() {
   });
 
   els.scanBtn.addEventListener('click', runScan);
+  document.querySelectorAll('.sample').forEach((btn) => {
+    btn.addEventListener('click', () => loadImage(btn.dataset.src, true));
+  });
   els.rescanBtn.addEventListener('click', () => {
     els.fileInput.value = '';
     els.fileInput.click();
@@ -117,6 +120,11 @@ function setModelStatus(state, text) {
 }
 
 function handleFile(file) {
+  loadImage(URL.createObjectURL(file), false);
+}
+
+// Show an image on the canvas; sample images are scanned straight away.
+function loadImage(src, autoScan) {
   const img = new Image();
   img.onload = () => {
     currentImage = img;
@@ -126,8 +134,10 @@ function handleFile(file) {
     els.stage.classList.add('visible');
     els.statusText.textContent = 'Ready to scan';
     els.statusText.className = 'status-text';
+    els.stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (autoScan) runScan();
   };
-  img.src = URL.createObjectURL(file);
+  img.src = src;
 }
 
 async function runScan() {
@@ -147,7 +157,9 @@ async function runScan() {
   try {
     const { tensor, scale, padX, padY } = preprocess(currentImage, modelInputSize);
     const feeds = { [session.inputNames[0]]: tensor };
+    const started = performance.now();
     const results = await session.run(feeds);
+    const ms = Math.round(performance.now() - started);
     const output = results[session.outputNames[0]];
 
     const confThreshold = parseFloat(els.confSlider.value);
@@ -161,11 +173,11 @@ async function runScan() {
 
     if (alertHits.length > 0) {
       const topHit = alertHits.reduce((a, b) => (b.score > a.score ? b : a));
-      els.statusText.textContent = `${alertHits.length} match(es) found`;
+      els.statusText.textContent = `${alertHits.length === 1 ? 'Gun' : alertHits.length + ' guns'} detected · ${(topHit.score * 100).toFixed(0)}% confidence · ${ms} ms in your browser`;
       els.statusText.className = 'status-text alert';
       showAlertModal(topHit.score);
     } else {
-      els.statusText.textContent = 'Clear — no weapons detected';
+      els.statusText.textContent = `Clear — no weapons detected · ${ms} ms in your browser`;
       els.statusText.className = 'status-text clear';
     }
   } catch (err) {

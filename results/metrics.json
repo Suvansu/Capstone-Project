@@ -1,0 +1,40 @@
+{
+  "weights": "runs/detect/gun_detector-31/weights/best.pt",
+  "box_level": {
+    "precision": 0.795,
+    "recall": 0.91,
+    "mAP50": 0.917,
+    "mAP50-95": 0.446
+  },
+  "image_level": {
+    "threshold": 0.45,
+    "images": 134,
+    "gun_images": 67,
+    "no_gun_images": 67,
+    "caught": 57,
+    "missed": 10,
+    "false_alarms": 3,
+    "correctly_clear": 64,
+    "recall": 0.851,
+    "false_alarm_rate": 0.045,
+    "precision": 0.95,
+    "accuracy": 0.903,
+    "missed_images": [
+      "108.jpeg",
+      "124.jpeg",
+      "156.jpeg",
+      "192.jpeg",
+      "196.jpeg",
+      "218.jpeg",
+      "229.jpeg",
+      "245.jpeg",
+      "246.jpeg",
+      "320.jpeg"
+    ],
+    "false_alarm_images": [
+      "photo-1458571037713-913d8b481dc6.jpg",
+      "photo-1554124819-e6a2f5eed22b.jpg",
+      "photo-1557720667-093b45dde7b9.jpg"
+    ]
+  }
+}

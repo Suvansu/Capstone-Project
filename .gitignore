@@ -1,13 +1,33 @@
+# Local environments
 .venv/
 venv_cuda/
+__pycache__/
+*.pyc
+*.whl
+
+# Data (download it; see README). Not committed.
 datasets/
-db/
-docs/
-runs/
-archive/
 dataset/
-runs/
+db/
 archive/
 archive (1).zip
-datasets/
+
+# Training output and weights (the demo uses model/gun_detector_best.onnx)
+runs/
+*.pt
+results/eval_data.yaml
+
+# Media and scratch
 *.mp4
+docs/
+main.ipynb
+mewtest.ipynb
+/gun_detector.ipynb
+
+# Earlier Hugging Face / Flask API attempt and helper scripts (kept locally)
+Dockerfile
+app.py
+README (2).md
+check_gpu.py
+extract_cell.py
+split_dataset.py

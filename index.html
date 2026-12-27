@@ -323,6 +323,12 @@
   }
 
   footer a { color: #6b8cae; }
+  .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; }
+  .samples-label { font-size: 13px; color: #8a96a8; margin-right: 4px; }
+  .sample { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 8px;
+    border: 1px solid #243042; background: #121a26; color: #c9d3e0; font: inherit; font-size: 13px; cursor: pointer; }
+  .sample:hover { border-color: #3b5272; background: #172233; }
+  .sample img { width: 46px; height: 32px; object-fit: cover; border-radius: 4px; display: block; }
 </style>
 </head>
 <body>
@@ -346,6 +352,13 @@
     <div class="sub">JPG or PNG · processed locally in your browser</div>
   </div>
   <input type="file" id="fileInput" accept="image/png, image/jpeg" />
+
+  <div class="samples" id="samples">
+    <span class="samples-label">No image handy? Try one:</span>
+    <button class="sample" data-src="samples/range-shooter.jpg"><img src="samples/range-shooter.jpg" alt="Person aiming a pistol at a shooting range"><span>Pistol, in hand</span></button>
+    <button class="sample" data-src="samples/holstered-pistol.jpg"><img src="samples/holstered-pistol.jpg" alt="Pistol in a hip holster"><span>Pistol, holstered</span></button>
+    <button class="sample" data-src="samples/no-gun-sprinter.jpg"><img src="samples/no-gun-sprinter.jpg" alt="Sprinter in starting blocks, no gun"><span>No gun</span></button>
+  </div>
 
   <div class="stage" id="stage">
     <div class="canvas-frame">
@@ -380,7 +393,9 @@
   </details>
 
   <footer>
-    Runs fully client-side with ONNX Runtime Web. Place your exported YOLO model at <code>model/best.onnx</code> (or point to another path above). See the included README for export instructions.
+    YOLO11s fine-tuned on 266 labelled gun images, exported to ONNX and run in your browser with ONNX Runtime Web.
+    On 134 held-out images it caught 57 of 67 guns with 3 false alarms on 67 gun-free photos.
+    <a href="https://github.com/AndrewManteza/Capstone-Project-YOLO-V8">Code and results on GitHub</a>
   </footer>
 </div>
 
